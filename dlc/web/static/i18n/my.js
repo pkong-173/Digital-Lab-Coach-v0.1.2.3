@@ -366,6 +366,7 @@ I18N.register("my", {
     "Which model runs the analysis. Sonnet is the fast default; Opus is stronger on hard bugs (control logic, multi-cause) and costs more per run.": "သုံးသပ်ချက်ကို မည်သည့်မော်ဒယ်က လုပ်မည်ဆိုသည်။ Sonnet သည် မြန်ပြီး ပုံသေဖြစ်သည်၊ Opus သည် ခက်ခဲသော bug များ (ထိန်းချုပ်လော်ဂျစ်၊ အကြောင်းရင်းများစွာ) တွင် ပိုအားကောင်းသော်လည်း တစ်ကြိမ်လျှင် ကုန်ကျစရိတ် ပိုများသည်။",
     "model: Sonnet 4.6 (default)": "မော်ဒယ်: Sonnet 4.6 (ပုံသေ)",
     "model: Opus 5 (strongest)": "မော်ဒယ်: Opus 5 (အားအကောင်းဆုံး)",
+    "model: GPT-6.2 Sol": "မော်ဒယ်: GPT-6.2 Sol",
     "Coverage coach": "လွှမ်းခြုံမှုနည်းပြ",
     "Check my test coverage": "လွှမ်းခြုံမှုစစ်ဆေးရန်",
     "Checks the whole tree's testcases: flags rows that assert the wrong value and proposes non-redundant new rows, verified on a temp copy.": "ဆားကစ်ခွဲများအပါအဝင် တစ်ခုလုံး၏ testcase များကို စစ်ဆေးသည်: မှားယွင်းသော မျှော်မှန်းတန်ဖိုး သတ်မှတ်ထားသည့် အတန်းများကို ထောက်ပြပြီး၊ ထပ်နေခြင်းမရှိသော အတန်းအသစ်များကို ယာယီမိတ္တူပေါ်တွင် အတည်ပြုကာ အဆိုပြုသည်။",

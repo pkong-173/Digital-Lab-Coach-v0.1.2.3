@@ -42,6 +42,7 @@ Two ways, both in the instructor guide
 | Variable | Meaning |
 |---|---|
 | `ANTHROPIC_API_KEY` | the key the relay uses; no endpoint ever returns it |
+| `OPENAI_API_KEY` | optional: the key for GPT-6.2 Sol, an option of Mode A; without it that model is refused and Claude models still work |
 | `DLC_COURSE_TOKEN` | what students paste. Unset, the proxy refuses every student request (503) |
 | `DLC_ADMIN_TOKEN` | opens the dashboard and its data under `/admin/*`; Unset, every admin request is refused |
 | `DLC_PROXY_DB` | the SQLite ledger (default `./dlc_proxy.db`; the container sets `/data/dlc_proxy.db`); keep it outside the repo |
@@ -49,7 +50,8 @@ Two ways, both in the instructor guide
 
 `GET /v1/health` reports `course_token_set`, `admin_token_set`,
 `key_configured` and `key_format_ok`; all four must read `true` before
-class. Students paste the course server URL -
+class. `openai_key_configured` says whether the GPT-6.2 Sol option of Mode A
+can be served. Students paste the course server URL -
 `http://<proxy machine's LAN address>:8321` under Option A,
 `https://dlc-proxy-<project>.apps.cloudapps.unc.edu` under Option B - plus
 the course token under Settings → Course server; the tool stores them in

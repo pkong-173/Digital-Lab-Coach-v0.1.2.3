@@ -373,6 +373,7 @@ I18N.register("zh-Hans", {
     "Which model runs the analysis. Sonnet is the fast default; Opus is stronger on hard bugs (control logic, multi-cause) and costs more per run.": "选择哪个模型来做分析。Sonnet 快、是默认；Opus 更擅长难 bug（控制逻辑、多重原因），每次运行更贵。",
     "model: Sonnet 4.6 (default)": "模型：Sonnet 4.6（默认）",
     "model: Opus 5 (strongest)": "模型：Opus 5（最强）",
+    "model: GPT-6.2 Sol": "模型：GPT-6.2 Sol",
     "Coverage coach": "测试覆盖教练",
     "Check my test coverage": "检查我的测试覆盖",
     "Checks the whole tree's testcases: flags rows that assert the wrong value and proposes non-redundant new rows, verified on a temp copy.": "检查整棵电路树的测试用例：标出断言值错误的行，并提出不重复的新行，在临时副本上验证。",

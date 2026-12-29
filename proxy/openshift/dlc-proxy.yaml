@@ -4,6 +4,7 @@
 #     oc new-project dlc-311                     # once
 #     oc create secret generic dlc-proxy-secrets \
 #         --from-literal=ANTHROPIC_API_KEY=sk-ant-... \
+#         --from-literal=OPENAI_API_KEY=sk-... \
 #         --from-literal=DLC_COURSE_TOKEN=course-... \
 #         --from-literal=DLC_ADMIN_TOKEN=admin-...
 #     oc apply -f proxy/openshift/dlc-proxy.yaml

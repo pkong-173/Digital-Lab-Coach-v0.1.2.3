@@ -43,6 +43,9 @@ MODEL_CATALOG: dict[str, dict] = {
     "gpt-5": {
         "label": "GPT-5", "provider": "openai", "tier": "premium",
     },
+    "gpt-6.2-sol": {
+        "label": "GPT-6.2 Sol", "provider": "openai", "tier": "premium",
+    },
 }
 
 DEFAULT_MODEL = "claude-haiku-4-5-20251001"
@@ -222,7 +225,7 @@ def _call_anthropic(prompt, model, key, max_tokens, system, effort=None) -> dict
 
 
 def _is_openai_reasoning_model(model: str) -> bool:
-    return model.startswith(("gpt-5", "o1", "o3", "o4"))
+    return model.startswith(("gpt-5", "gpt-6.2-sol", "o1", "o3", "o4"))
 
 
 def _call_openai(prompt, model, key, max_tokens, system, effort=None) -> dict:

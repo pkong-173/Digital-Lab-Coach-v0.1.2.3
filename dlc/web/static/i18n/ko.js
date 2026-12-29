@@ -366,6 +366,7 @@ I18N.register("ko", {
     "Which model runs the analysis. Sonnet is the fast default; Opus is stronger on hard bugs (control logic, multi-cause) and costs more per run.": "분석을 어떤 모델이 실행할지 정해요. Sonnet은 빠른 기본값이고, Opus는 어려운 bug(제어 로직, 원인 여러 개)에 더 강하지만 실행당 비용이 더 커요.",
     "model: Sonnet 4.6 (default)": "모델: Sonnet 4.6 (기본값)",
     "model: Opus 5 (strongest)": "모델: Opus 5 (가장 강력)",
+    "model: GPT-6.2 Sol": "모델: GPT-6.2 Sol",
     "Coverage coach": "커버리지 코치",
     "Check my test coverage": "테스트 커버리지 확인",
     "Checks the whole tree's testcases: flags rows that assert the wrong value and proposes non-redundant new rows, verified on a temp copy.": "회로 트리 전체의 테스트케이스를 확인해요: 기댓값이 틀린 행을 짚어 주고, 겹치지 않는 새 행을 임시 복사본에서 검증해 제안해요.",

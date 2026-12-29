@@ -190,8 +190,8 @@ its own when the model's proposal fails verification.
 ## Choosing the model
 
 Each Layer 3 board has a model picker: **Sonnet 4.6 (default)** or
-**Opus 5**, stronger on hard bugs and costlier per run. The choice applies
-to that run only.
+**Opus 5**, stronger on hard bugs and costlier per run. Mode A also offers
+**GPT-6.2 Sol**. The choice applies to that run only.
 
 What "(default)" means comes from the machine running the app, in this
 order: the environment variables `DLC_L3_DEBUG_MODEL` (Mode A) and

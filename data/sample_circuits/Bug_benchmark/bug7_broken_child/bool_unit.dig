@@ -70,7 +70,7 @@
       <pos x="260" y="60"/>
     </visualElement>
     <visualElement>
-      <elementName>Or</elementName>
+      <elementName>XOr</elementName>
       <elementAttributes>
         <entry>
           <string>Bits</string>
@@ -104,8 +104,13 @@
           <string>Testdata</string>
           <testData>
             <dataString>A B LogSel Result
-1 1 0 0
-1 0 1 0</dataString>
+12 10 0 8
+15 15 0 15
+0 0 0 0
+5 10 1 15
+12 10 1 14
+15 15 1 15
+0 0 1 0</dataString>
           </testData>
         </entry>
       </elementAttributes>

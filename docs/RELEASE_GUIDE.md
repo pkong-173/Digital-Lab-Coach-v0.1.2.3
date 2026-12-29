@@ -8,6 +8,12 @@ Proxy operation and troubleshooting sit in
 ## Step 1: Get a Claude API key
 
 1. Copy the key
+2. Optional: Mode A also offers GPT-6.2 Sol. For it the course server needs
+   an OpenAI API key: wherever a later step sets `ANTHROPIC_API_KEY`, set
+   `OPENAI_API_KEY` the same way. Without it the server refuses that one
+   model, and the default, Sonnet 4.6, still works. However, how models are 
+   abandoned are decided by the companies, but dlc aims to provide a cost-efficient 
+   way for all instructor users that teach with Digital.
 
 DLC caps spend: 600 calls and $20 per day for the whole class by default,
 plus per-student and per-machine daily limits.
@@ -26,6 +32,7 @@ Fill in this **course card** and keep it in a private note for look up.
 | Course card | Your value | Who sees it |
 |---|---|---|
 | API key | `sk-ant-…` | the course server only |
+| OpenAI API key (optional) | `sk-…` | the course server only |
 | Course token | `course-…` | students and you |
 | Admin token | `admin-…` | you only |
 | Course server URL | filled in at Step 4 | students and you |
@@ -154,6 +161,10 @@ read `true`:
 | `key_configured` | students see "the course server has no API key configured" |
 | `key_format_ok` | the key was pasted wrong |
 
+A fifth flag, `openai_key_configured`, may read `false`: then the GPT-6.2 Sol
+option of Mode A is refused with "the course server has no API key configured
+for gpt-6.2-sol", and everything else works.
+
 Option B: a `false` means an environment row in 3B.2 is missing or misnamed.
 Option A: a `false` means a `set` or `export` line was skipped; fix it and
 run the last line again.
@@ -253,7 +264,7 @@ Restart the app, or the server, after changing any of these.
 | Daily caps, per-machine budgets, whole-class breaker | A.2 |
 | Course token / admin token | server variables `DLC_COURSE_TOKEN`, `DLC_ADMIN_TOKEN`; the Secret `dlc-proxy-secrets`|
 | Where the server keeps its data | variable `DLC_PROXY_DB` (default `./dlc_proxy.db`; the container uses `/data/dlc_proxy.db` on its volume) |
-| Which model each Layer 3 mode uses | the picker on each Layer 3 board (Sonnet default or Opus, per run); the default comes from env `DLC_L3_DEBUG_MODEL` / `DLC_L3_PROPOSE_MODEL`, else `l3_debug_model` / `l3_propose_model` in `~/.dlc/config.json` |
+| Which model each Layer 3 mode uses | the picker on each Layer 3 board (Sonnet default or Opus, in Mode A also GPT-6.2 Sol; per run); the default comes from env `DLC_L3_DEBUG_MODEL` / `DLC_L3_PROPOSE_MODEL`, else `l3_debug_model` / `l3_propose_model` in `~/.dlc/config.json` |
 | LLM call timeout | env `DLC_LLM_TIMEOUT` (seconds, default 180). Option B: keep the route annotation from 3B.5 at least 60 seconds above it |
 | Lecture list Layer 2 cites | `SYLLABUS_311` in `dlc/llm/explain.py` (A.3) |
 | Lab categories, subcircuit roles and formula models, program decode | one manifest per lab in `data/manifests/` ([MANIFEST_GUIDE.md](MANIFEST_GUIDE.md)) |

@@ -58,6 +58,8 @@ _PRICES = {
     "claude-sonnet-4-6": (3.0, 15.0), "claude-opus-5": (5.0, 25.0),
     "claude-sonnet-5": (2.0, 10.0),
     "claude-haiku-4-5-20251001": (1.0, 5.0), "gpt-5": (1.25, 10.0),
+    "gpt-6.2-sol": (2.0, 10.0), "gpt-4o": (2.5, 10.0),
+    "gpt-4o-mini": (0.15, 0.60),
 }
 
 _SCHEMA = """
@@ -190,6 +192,16 @@ def relay(req: LlmIn,
                           "still work."),
                 "server_misconfigured": True,
                 "usage": None, "model": req.model}
+    from dlc.llm.client import get_api_key, model_provider
+    provider = model_provider(req.model)
+    if provider and not get_api_key(provider):
+        return {"ok": False, "text": None,
+                "error": ("The course server has no API key configured for "
+                          f"{req.model} — tell your instructor, and pick "
+                          "another model for this run. All deterministic "
+                          "checks still work."),
+                "server_misconfigured": True,
+                "usage": None, "model": req.model}
     day = _today().isoformat()
     budget = CALL_BUDGETS.get(req.feature, _DEFAULT_BUDGET)
     conn = _db()
@@ -260,6 +272,11 @@ def _effective_key() -> str:
     return get_api_key("anthropic") or ""
 
 
+def _openai_key() -> str:
+    from dlc.llm.client import get_api_key
+    return get_api_key("openai") or ""
+
+
 def _startup_sanity() -> None:
     key = _effective_key()
     if not key:
@@ -270,6 +287,9 @@ def _startup_sanity() -> None:
         print("WARNING: ANTHROPIC_API_KEY does not look like a real key"
               " (expected it to start with 'sk-'). LLM relays will fail"
               " with 401 until it is fixed.")
+    if not _openai_key():
+        print("NOTE: no OPENAI_API_KEY - GPT-6.2 Sol, an option of Mode A,"
+              " is refused until it is set. Claude models still work.")
     if not os.environ.get("DLC_COURSE_TOKEN"):
         print("WARNING: DLC_COURSE_TOKEN is not set - every student request"
               " is refused (503) until it is. Set it in THIS terminal window"
@@ -293,6 +313,7 @@ def health() -> dict:
                 "db_path": str(_db_path().resolve()),
                 "key_configured": bool(key),
                 "key_format_ok": key.startswith("sk-") if key else False,
+                "openai_key_configured": bool(_openai_key()),
                 "course_token_set": bool(os.environ.get("DLC_COURSE_TOKEN")),
                 "admin_token_set": bool(os.environ.get("DLC_ADMIN_TOKEN")),
                 "today_calls": day_calls,

@@ -270,6 +270,7 @@ def test_health_reports_only_configuration_and_counts(tele_env, monkeypatch):
     pc = _proxy_client(monkeypatch)
     assert set(pc.get("/v1/health").json()) == {
         "ok", "machines", "db_path", "key_configured", "key_format_ok",
+        "openai_key_configured",
         "course_token_set", "admin_token_set", "today_calls",
         "today_est_usd", "global_daily_calls", "global_daily_usd"}
 
